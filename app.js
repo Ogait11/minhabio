@@ -1,58 +1,89 @@
-const pwdInput = document.getElementById('pwd-input');
-const pwdBtn = document.getElementById('pwd-btn');
-const pwdMsg = document.getElementById('pwd-msg');
 const gate = document.getElementById('gate');
 const bio = document.getElementById('bio');
 const audio = document.getElementById('audio');
-const playBtn = document.getElementById('play-btn');
-const bar = document.getElementById('bar');
+const video = document.getElementById('bg-video');
+let config, playing = false, views = 0;
 
-let config;
-let playing = false;
-
+// Carregar config
 fetch('config.json')
   .then(r => r.json())
   .then(c => {
     config = c;
-    document.getElementById('username').textContent = config.username;
-    document.getElementById('tag').textContent = config.tag;
-    audio.src = config.music.url;
-
-    const linksEl = document.getElementById('links');
-    config.links.forEach(l => {
+    
+    // Dados principais
+    document.getElementById('username').textContent = c.username;
+    document.getElementById('avatar').src = c.avatar;
+    document.getElementById('tagline').textContent = c.tagline;
+    document.getElementById('author').textContent = c.author;
+    document.getElementById('location').textContent = c.location;
+    
+    // Background (vídeo)
+    if (c.background && c.background.type === 'video') {
+      video.src = c.background.src;
+      video.muted = true; // Necessário pra autoplay
+      video.loop = true;
+      video.autoplay = true;
+    }
+    
+    // Discord
+    const dc = c.discord;
+    if (dc) {
+      document.getElementById('discord-avatar').src = dc.avatar;
+      document.getElementById('discord-username').textContent = dc.username;
+      document.getElementById('discord-discriminator').textContent = dc.discriminator;
+      document.getElementById('discord-activity').textContent = dc.status;
+    }
+    
+    // Socials
+    const socialsEl = document.getElementById('socials');
+    c.socials.forEach(s => {
       const a = document.createElement('a');
-      a.href = l.url;
+      a.href = s.url;
       a.target = '_blank';
-      a.className = 'link-btn';
-      a.innerHTML = `<i class="ph ph-${l.icon}"></i> ${l.label}`;
-      linksEl.appendChild(a);
+      a.innerHTML = `<i class="ph ph-${s.platform}"></i>`;
+      socialsEl.appendChild(a);
     });
+    
+    // Música
+    audio.src = c.music.url;
+    
+    // Views (simulado com localStorage)
+    views = parseInt(localStorage.getItem('views') || '0') + 1;
+    localStorage.setItem('views', views);
+    document.getElementById('views-count').textContent = views;
   });
 
-pwdBtn.onclick = () => {
-  if (pwdInput.value === config.password) {
+// Gate
+document.getElementById('pwd-btn').onclick = () => {
+  if (document.getElementById('pwd-input').value === config.password) {
     gate.classList.add('hidden');
     bio.classList.remove('hidden');
     if (config.music.autoplay) togglePlay();
   } else {
-    pwdMsg.textContent = '❌ Senha incorreta';
-    pwdMsg.style.color = '#ef4444';
+    const msg = document.getElementById('pwd-msg');
+    msg.textContent = '❌ Senha incorreta';
+    msg.style.color = '#ef4444';
   }
 };
 
-playBtn.onclick = togglePlay;
+// Player
+document.getElementById('play-btn').onclick = togglePlay;
 
 function togglePlay() {
   playing ? audio.pause() : audio.play();
   playing = !playing;
-  playBtn.innerHTML = playing ? '<i class="ph ph-pause"></i>' : '<i class="ph ph-play"></i>';
+  const icon = document.querySelector('#play-btn i');
+  icon.className = playing ? 'ph ph-pause' : 'ph ph-play';
 }
 
 audio.addEventListener('timeupdate', () => {
-  if (audio.duration) bar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+  if (audio.duration) {
+    const pct = (audio.currentTime / audio.duration) * 100;
+    document.getElementById('bar').style.width = `${pct}%`;
+  }
 });
 
-// Clique em qualquer lugar desbloqueia autoplay (política de navegadores)
+// Autoplay policy
 document.addEventListener('click', () => {
   if (config?.music.autoplay && !playing) togglePlay();
 }, { once: true });

@@ -8,10 +8,13 @@
   <link rel="stylesheet" href="https://unpkg.com/phosphor-icons@1.4.2/src/css/phosphor.css" />
 </head>
 <body>
+  <video id="bg-video" autoplay muted loop playsinline></video>
+  <div id="overlay"></div>
+
   <div id="gate" class="gate">
     <div class="gate-box">
       <h2>🔒 Acesso Restrito</h2>
-      <input type="password" id="pwd-input" placeholder="Digite a senha" />
+      <input type="password" id="pwd-input" placeholder="Senha" />
       <button id="pwd-btn">Entrar</button>
       <p id="pwd-msg"></p>
     </div>
@@ -19,12 +22,45 @@
 
   <main id="bio" class="bio hidden">
     <div class="card">
+      <div class="avatar-container">
+        <img id="avatar" src="" alt="Avatar" class="avatar" />
+        <div class="badge"><i class="ph ph-check"></i></div>
+      </div>
+      
       <h1 id="username"></h1>
-      <p id="tag"></p>
-      <div id="links" class="links"></div>
+      <p id="tagline" class="tagline"></p>
+      <p id="author" class="author"></p>
+      
+      <div class="location">
+        <i class="ph ph-map-pin"></i>
+        <span id="location"></span>
+      </div>
+
+      <div class="discord-status" id="discord-status">
+        <img id="discord-avatar" src="" alt="" class="discord-avatar" />
+        <div class="discord-info">
+          <div class="discord-name">
+            <span id="discord-username"></span>
+            <span class="discriminator" id="discord-discriminator"></span>
+          </div>
+          <div class="discord-activity" id="discord-activity"></div>
+        </div>
+      </div>
+
+      <div class="socials" id="socials"></div>
+
       <div class="player" id="player">
-        <button id="play-btn" class="play-btn"><i class="ph ph-play"></i></button>
-        <div class="progress" id="progress"><div id="bar"></div></div>
+        <button id="play-btn" class="play-btn">
+          <i class="ph ph-play"></i>
+        </button>
+        <div class="progress">
+          <div id="bar"></div>
+        </div>
+      </div>
+
+      <div class="views">
+        <i class="ph ph-eye"></i>
+        <span id="views-count">0</span>
       </div>
     </div>
   </main>

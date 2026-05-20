@@ -1,21 +1,31 @@
 {
-  "username": "seu_nick",
-  "tag": "✨ bio pessoal",
+  "username": "Tiago Lanzoni",
+  "avatar": "assets/avatar.jpg",
+  "tagline": "Quem dera eu pudesse voltar como era ANTES",
+  "author": "- Matheus Brasileiro Aguiar",
+  "location": "São Paulo",
+  "discord": {
+    "username": "lanzoni1",
+    "discriminator": "SPFC",
+    "status": "eu to rindo e falando xtranho",
+    "avatar": "assets/discord.jpg"
+  },
+  "background": {
+    "type": "video",
+    "src": "assets/bg.mp4"
+  },
   "password": "123",
   "music": {
-    "url": "https://files.catbox.moe/seutrack.mp3",
+    "url": "assets/music.mp3",
     "autoplay": true
   },
-  "links": [
-    { "label": "Discord", "url": "https://discord.gg/seuinvite", "icon": "discord" },
-    { "label": "Spotify", "url": "https://open.spotify.com/artist/seuid", "icon": "spotify" },
-    { "label": "GitHub", "url": "https://github.com/seuuser", "icon": "github" },
-    { "label": "YouTube", "url": "https://youtube.com/@seucanal", "icon": "youtube" }
+  "socials": [
+    { "platform": "instagram", "url": "https://instagram.com/seuuser" },
+    { "platform": "discord", "url": "https://discord.gg/seuinvite" },
+    { "platform": "steam", "url": "https://steamcommunity.com/id/seuuser" }
   ],
   "theme": {
-    "bg": "#0a0a0f",
     "accent": "#8b5cf6",
-    "glass": "rgba(255,255,255,0.05)",
-    "border": "rgba(255,255,255,0.1)"
+    "glow": "rgba(139, 92, 246, 0.5)"
   }
 }
