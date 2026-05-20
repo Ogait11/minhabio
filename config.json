@@ -1,0 +1,21 @@
+{
+  "username": "seu_nick",
+  "tag": "✨ bio pessoal",
+  "password": "123",
+  "music": {
+    "url": "https://files.catbox.moe/seutrack.mp3",
+    "autoplay": true
+  },
+  "links": [
+    { "label": "Discord", "url": "https://discord.gg/seuinvite", "icon": "discord" },
+    { "label": "Spotify", "url": "https://open.spotify.com/artist/seuid", "icon": "spotify" },
+    { "label": "GitHub", "url": "https://github.com/seuuser", "icon": "github" },
+    { "label": "YouTube", "url": "https://youtube.com/@seucanal", "icon": "youtube" }
+  ],
+  "theme": {
+    "bg": "#0a0a0f",
+    "accent": "#8b5cf6",
+    "glass": "rgba(255,255,255,0.05)",
+    "border": "rgba(255,255,255,0.1)"
+  }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/phosphor-icons@1.4.2/src/css/phosphor.css" />
+</head>
+<body>
+  <div id="gate" class="gate">
+    <div class="gate-box">
+      <h2>🔒 Acesso Restrito</h2>
+      <input type="password" id="pwd-input" placeholder="Digite a senha" />
+      <button id="pwd-btn">Entrar</button>
+      <p id="pwd-msg"></p>
+    </div>
+  </div>
+
+  <main id="bio" class="bio hidden">
+    <div class="card">
+      <h1 id="username"></h1>
+      <p id="tag"></p>
+      <div id="links" class="links"></div>
+      <div class="player" id="player">
+        <button id="play-btn" class="play-btn"><i class="ph ph-play"></i></button>
+        <div class="progress" id="progress"><div id="bar"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <audio id="audio" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
